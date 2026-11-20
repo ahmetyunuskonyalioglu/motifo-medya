@@ -167,6 +167,20 @@
    "ton": 63,
    "mod": "lidya",
    "tohum": 89
+  },
+  {
+   "video": "aden_ritmik_reels",
+   "stil": "keman_ritmik",
+   "ton": 62,
+   "mod": "dorian",
+   "tohum": 97
+  },
+  {
+   "video": "story_aden_cephe",
+   "stil": "keman",
+   "ton": 65,
+   "mod": "majör",
+   "tohum": 101
   }
  ]
 }
