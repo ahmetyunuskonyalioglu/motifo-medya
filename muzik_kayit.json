@@ -78,13 +78,6 @@
    "tohum": 23
   },
   {
-   "video": "aden_reels_gunduz_gece",
-   "stil": "keman",
-   "ton": 67,
-   "mod": "majör",
-   "tohum": 23
-  },
-  {
    "video": "story_aden_gunduz_aksam",
    "stil": "keman",
    "ton": 69,
@@ -127,20 +120,6 @@
    "tohum": 71
   },
   {
-   "video": "gloria_jeans_ritmik_reels",
-   "stil": "keman_ritmik",
-   "ton": 64,
-   "mod": "minör",
-   "tohum": 71
-  },
-  {
-   "video": "gloria_jeans_ritmik_reels",
-   "stil": "keman_ritmik",
-   "ton": 64,
-   "mod": "minör",
-   "tohum": 71
-  },
-  {
    "video": "story_kibris_spa",
    "stil": "keman",
    "ton": 66,
@@ -153,13 +132,6 @@
    "ton": 61,
    "mod": "dorian",
    "tohum": 83
-  },
-  {
-   "video": "story_kibris_toplanti",
-   "stil": "keman",
-   "ton": 63,
-   "mod": "lidya",
-   "tohum": 89
   },
   {
    "video": "story_kibris_toplanti",
@@ -232,11 +204,25 @@
    "tohum": 151
   },
   {
-   "video": "story_gabon_bahce",
+   "video": "iki_kat_reels",
    "stil": "keman",
-   "ton": 63,
-   "mod": "dorian",
-   "tohum": 151
+   "ton": 61,
+   "mod": "lidya",
+   "tohum": 157
+  },
+  {
+   "video": "story_afra_salon",
+   "stil": "keman",
+   "ton": 59,
+   "mod": "majör",
+   "tohum": 163
+  },
+  {
+   "video": "iki_kat_reels",
+   "stil": "keman",
+   "ton": 61,
+   "mod": "lidya",
+   "tohum": 157
   }
  ]
 }
