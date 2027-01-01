@@ -237,6 +237,20 @@
    "ton": 58,
    "mod": "majör",
    "tohum": 179
+  },
+  {
+   "video": "oyster_ritmik_reels",
+   "stil": "keman_ritmik",
+   "ton": 66,
+   "mod": "dorian",
+   "tohum": 181
+  },
+  {
+   "video": "story_avanos_kemer",
+   "stil": "keman",
+   "ton": 62,
+   "mod": "dorian",
+   "tohum": 191
   }
  ]
 }
