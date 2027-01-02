@@ -2,11 +2,11 @@
 # sarkıt lambalar; vuruşa oturan kesmeler (0,5–2 vuruş), her kesmede kısa derinlikli hareket, ortada sabit daktilo satırı.
 # Kaynaklar 1080 px (şablonlu) → cropframe + sr.py x4 (CLAUDE.md: yakın kadrajlar büyütmesiz kullanılmaz).
 # Kullanılmamış kareler: 4, 6, 7, 9, 11, 12, 13 (IG arşivi dhash ≥64). Ekim reels'i ve Aralık karuseli 'Yeni klasör' serisini kullandı.
-# Izgara döngüsü: KOYU çizim (3/4) — kapak koyu zemin + altın eskiz (kemerli vitrin duvarı), 9:16 içinde ortadaki 3:4.
+# Kapak: RENDER (şablon: kenar) — Ahmet 2.1.2027: 'anasayfada aşırı fazla eskiz' → eskiz kapak yerine render. 9:16 içinde ortadaki 3:4.
 import sys,os,json,subprocess
 R='/home/claude/motifo-medya'; sys.path.insert(0,R+'/araclar')
 import muzik, izgara as I, sr, ritmik_reel
-from PIL import Image
+from PIL import Image,ImageFilter
 P=R+'/kaynak/PROJELER/OYSTER PIRLANTA/'; O=os.path.dirname(os.path.abspath(__file__))+'/'
 BPM=116
 K=[('13.jpg',(0.45,0.50,1.0),2,{'dolly':0.06}),       # genel: delikli kolon, tezgâh
@@ -47,9 +47,10 @@ def kapak():
         if b not in C: C[b]=Image.open(sr.buyut(P+b)).convert('RGB')
         return C[b]
     I.load=L
-    t=I.cizim(P+'6.jpg',35,'Oyster Pırlanta','Mağaza içi · Kayseri İldem','İç mimari',fx=0.30,koyu=True)
+    t=I.sade(P+'13.jpg',35,'Oyster Pırlanta','Mağaza içi · Kayseri İldem',stil='kenar',fx=0.62)
     t.save(O+'izgara_34.jpg',quality=93)
-    c=Image.new('RGB',(1080,1920),(30,28,26)); c.paste(t,(0,240)); c.save(O+'reels_kapak.jpg',quality=93)
+    bg=I.cover(L(P+'13.jpg'),1080,1920,0.62).filter(ImageFilter.GaussianBlur(22))
+    bg.paste(t,(0,240)); bg.save(O+'reels_kapak.jpg',quality=93)
 if __name__=='__main__':
     if 'kapak' in sys.argv: kapak()
     else: main()

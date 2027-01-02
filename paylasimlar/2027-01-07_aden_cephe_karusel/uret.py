@@ -1,5 +1,6 @@
-# Aden Rezidans — cephe karuseli. Izgara döngüsü: KREM çizim (4/4, kapak eskiz). Konum bilinmiyor → yazılmaz.
-# Akış: 1 krem eskiz kapak → 2 aynı karede eskizden render'a yumuşak geçiş → tam ekran renderlar (sade_sayfa, tek küçük etiket).
+# Aden Rezidans — cephe karuseli. Konum bilinmiyor → yazılmaz.
+# Kapak: RENDER (şablon: cerceve) — Ahmet 2.1.2027: 'anasayfada aşırı fazla eskiz' → eskiz kapak + geçiş sayfası yerine render kapak.
+# Akış: 1 render kapak → tam ekran renderlar (sade_sayfa, tek küçük etiket).
 # Kaynaklar 'ADEN REZİDANS 2' 3600 px → cropframe ile şablon kırpılır, SR'siz (CLAUDE.md). Ekim/Kasım'da kullanılan
 # 1,2,3,6,7,8,10,14 kullanılmadı; IG arşiviyle dhash mesafesi ≥61 (yeni). 12 (sadece kemer ışığı) ve 4/5 (yatak odası) dışarıda.
 import sys,os
@@ -31,9 +32,9 @@ SAY=[('13.jpg','Giriş kemeri',0.50,0.5,1.0),
      ('11.jpg','Bahçe duvarı ve kapı',0.56,0.5,1.0),
      ('9.jpg','Sokak cephesi',0.20,0.22,1.35),
      ('16.jpg','Akşam',0.50,0.5,1.0)]
-top=len(SAY)+2
-kap=I.cizim(P+KAP[0],36,'Aden Rezidans','Cephe · Konut','Mimari',fx=KAP[1],fy=0.30,koyu=False)
-ims=[(kap,KAP[0]),(gecis(KAP[0],KAP[1]),KAP[0])]+[(I.sade_sayfa(kirp(f,fx,fy,z),e,sayfa=i+3,toplam=top),f) for i,(f,e,fx,fy,z) in enumerate(SAY)]
+top=len(SAY)+1
+kap=I.sade(P+KAP[0],36,'Aden Rezidans','Cephe · Konut',stil='cerceve',fx=KAP[1])
+ims=[(kap,KAP[0])]+[(I.sade_sayfa(kirp(f,fx,fy,z),e,sayfa=i+2,toplam=top),f) for i,(f,e,fx,fy,z) in enumerate(SAY)]
 for i,(im,f) in enumerate(ims):
     im.save(O+f'izgara_34/{i+1:02d}.jpg',quality=93)
     I.dort_bes(im,L(f)).save(O+f'{i+1:02d}.jpg',quality=93)
