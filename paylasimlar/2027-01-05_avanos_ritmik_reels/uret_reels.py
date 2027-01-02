@@ -1,6 +1,6 @@
 # Avanos Hamam — ritmik detay reels (havuz 2026-10-15_01): taş duvar, halı kaplı tezgâh, sivri kemerler, fenerler, ahşap kemerli kapılar;
 # vuruşa oturan kesmeler (0,5–2 vuruş), her kesmede kısa derinlikli hareket, videoda yazı yok (Ahmet 2.1.2027).
-# Kaynaklar 1080 px (şablonlu) → cropframe + sr.py x4. Hiç kullanılmamış kareler: 1, 2, 3, 4, 7, 12, 14, 24
+# Kaynaklar 1080 px (şablonlu) → cropframe + sr.py x4. Hiç kullanılmamış kareler: 1, 2, 3, 4, 7, 12, 24
 # (Kasım'daki paylaşılmamış Avanos reels'inin 8/16/19/20/21/22'si ve Aralık karuselinin kareleri kullanılmadı).
 # Tezgâhtaki 'Aladdin' yazısı ve yön tabelaları kadraj dışında. Kapak: RENDER, yazısız (yok) — proje adı ve tarif yok (Ahmet 2.1.2027).
 import sys,os,json,subprocess
@@ -9,21 +9,18 @@ import muzik, izgara as I, sr, ritmik_reel
 from PIL import Image,ImageFilter
 P=R+'/kaynak/PROJELER/AVANOS HAMAM/'; O=os.path.dirname(os.path.abspath(__file__))+'/'
 BPM=116
-K=[('1.jpg',(0.55,0.50,1.0),2,{'dolly':0.06}),       # fenerli oturma alanı, genel
-   ('1.jpg',(0.22,0.70,1.6),1,{'ty':-0.03}),          # fenerler
-   ('2.jpg',(0.80,0.55,1.4),1,{'dolly':0.05}),        # aydınlatmalı raflar, basamaklar
-   ('4.jpg',(0.15,0.55,1.3),1,{'tx':0.03}),           # beyaz sivri kemerler
-   ('3.jpg',(0.60,0.60,1.4),1,{'dolly':0.05}),        # halı kaplı tezgâh
-   ('3.jpg',(0.10,0.45,1.5),0.5,{'ty':0.03}),         # kırmızı halılı merdiven
-   ('4.jpg',(0.45,0.15,1.6),0.5,{'tx':-0.03}),        # perde, raflar
-   ('14.jpg',(0.90,0.35,1.4),1,{'dolly':0.05}),       # ışıklı kabartma duvar
-   ('12.jpg',(0.42,0.55,1.2),1,{'dolly':0.05}),       # ahşap kemerli kapı
-   ('12.jpg',(0.40,0.08,1.6),0.5,{'tx':0.03}),        # tavandan sarkan halılar
-   ('7.jpg',(0.62,0.45,1.3),1,{'dolly':0.06}),        # ışıklı kemer, koridor
-   ('7.jpg',(0.80,0.25,1.6),1,{'ty':0.03}),           # fener, kadife perde
-   ('24.jpg',(0.72,0.75,1.5),1,{'dolly':0.04}),       # vazolar, mumlar
-   ('1.jpg',(0.78,0.30,1.5),1,{'tx':-0.03}),          # pencere perdeleri
-   ('24.jpg',(0.45,0.50,1.0),2,{'dolly':0.08})]       # final: kemer ve mermer zemin
+# Ahmet 2.1.2027: 'çok fazla zoom var; genel mekân ağırlıklı, ara ara zoom' → 8 genel kadraj (zoom 1.0, 2 vuruş), 3 yakın detay (1 vuruş).
+K=[('1.jpg',(0.55,0.50,1.0),2,{'dolly':0.05}),       # genel: fenerli oturma alanı
+   ('4.jpg',(0.25,0.50,1.0),2,{'tx':0.03}),           # genel: sivri kemerler, merdiven
+   ('2.jpg',(0.62,0.50,1.0),2,{'dolly':0.05}),        # genel: raflar, basamaklar ('Aladdin' yazısı dışarıda)
+   ('1.jpg',(0.22,0.70,1.6),1,{'ty':-0.03}),          # yakın: fenerler
+   ('3.jpg',(0.35,0.50,1.0),2,{'tx':-0.03}),          # genel: kırmızı halılı merdiven, tezgâh
+   ('12.jpg',(0.45,0.50,1.0),2,{'dolly':0.05}),       # genel: ahşap kemerli kapılar
+   ('7.jpg',(0.55,0.50,1.0),2,{'dolly':0.06}),        # genel: ışıklı kemerli koridor
+   ('24.jpg',(0.72,0.75,1.5),1,{'dolly':0.04}),       # yakın: vazolar, mumlar
+   ('1.jpg',(0.86,0.50,1.0),2,{'tx':-0.03}),           # genel: oturma alanı, pencereler
+   ('3.jpg',(0.60,0.60,1.4),1,{'dolly':0.05}),        # yakın: halı kaplı tezgâh
+   ('24.jpg',(0.45,0.50,1.0),2,{'dolly':0.08})]       # final genel: kemer ve mermer zemin
 def main():
     sp={'bpm':BPM,'sabit_yazi':'','logo_end':R+'/marka/logo_kapanis_kareleri',
         'kesmeler':[{'file':P+f,'win':list(w),'vurus':v,'move':m} for f,w,v,m in K]}

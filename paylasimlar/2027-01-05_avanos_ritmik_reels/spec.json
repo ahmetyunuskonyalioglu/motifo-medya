@@ -12,7 +12,31 @@
    ],
    "vurus": 2,
    "move": {
-    "dolly": 0.06
+    "dolly": 0.05
+   }
+  },
+  {
+   "file": "/home/claude/motifo-medya/kaynak/PROJELER/AVANOS HAMAM/4.jpg",
+   "win": [
+    0.25,
+    0.5,
+    1.0
+   ],
+   "vurus": 2,
+   "move": {
+    "tx": 0.03
+   }
+  },
+  {
+   "file": "/home/claude/motifo-medya/kaynak/PROJELER/AVANOS HAMAM/2.jpg",
+   "win": [
+    0.62,
+    0.5,
+    1.0
+   ],
+   "vurus": 2,
+   "move": {
+    "dolly": 0.05
    }
   },
   {
@@ -28,123 +52,39 @@
    }
   },
   {
-   "file": "/home/claude/motifo-medya/kaynak/PROJELER/AVANOS HAMAM/2.jpg",
-   "win": [
-    0.8,
-    0.55,
-    1.4
-   ],
-   "vurus": 1,
-   "move": {
-    "dolly": 0.05
-   }
-  },
-  {
-   "file": "/home/claude/motifo-medya/kaynak/PROJELER/AVANOS HAMAM/4.jpg",
-   "win": [
-    0.15,
-    0.55,
-    1.3
-   ],
-   "vurus": 1,
-   "move": {
-    "tx": 0.03
-   }
-  },
-  {
    "file": "/home/claude/motifo-medya/kaynak/PROJELER/AVANOS HAMAM/3.jpg",
    "win": [
-    0.6,
-    0.6,
-    1.4
+    0.35,
+    0.5,
+    1.0
    ],
-   "vurus": 1,
-   "move": {
-    "dolly": 0.05
-   }
-  },
-  {
-   "file": "/home/claude/motifo-medya/kaynak/PROJELER/AVANOS HAMAM/3.jpg",
-   "win": [
-    0.1,
-    0.45,
-    1.5
-   ],
-   "vurus": 0.5,
-   "move": {
-    "ty": 0.03
-   }
-  },
-  {
-   "file": "/home/claude/motifo-medya/kaynak/PROJELER/AVANOS HAMAM/4.jpg",
-   "win": [
-    0.45,
-    0.15,
-    1.6
-   ],
-   "vurus": 0.5,
+   "vurus": 2,
    "move": {
     "tx": -0.03
    }
   },
   {
-   "file": "/home/claude/motifo-medya/kaynak/PROJELER/AVANOS HAMAM/14.jpg",
-   "win": [
-    0.9,
-    0.35,
-    1.4
-   ],
-   "vurus": 1,
-   "move": {
-    "dolly": 0.05
-   }
-  },
-  {
    "file": "/home/claude/motifo-medya/kaynak/PROJELER/AVANOS HAMAM/12.jpg",
    "win": [
-    0.42,
-    0.55,
-    1.2
+    0.45,
+    0.5,
+    1.0
    ],
-   "vurus": 1,
+   "vurus": 2,
    "move": {
     "dolly": 0.05
-   }
-  },
-  {
-   "file": "/home/claude/motifo-medya/kaynak/PROJELER/AVANOS HAMAM/12.jpg",
-   "win": [
-    0.4,
-    0.08,
-    1.6
-   ],
-   "vurus": 0.5,
-   "move": {
-    "tx": 0.03
    }
   },
   {
    "file": "/home/claude/motifo-medya/kaynak/PROJELER/AVANOS HAMAM/7.jpg",
    "win": [
-    0.62,
-    0.45,
-    1.3
+    0.55,
+    0.5,
+    1.0
    ],
-   "vurus": 1,
+   "vurus": 2,
    "move": {
     "dolly": 0.06
-   }
-  },
-  {
-   "file": "/home/claude/motifo-medya/kaynak/PROJELER/AVANOS HAMAM/7.jpg",
-   "win": [
-    0.8,
-    0.25,
-    1.6
-   ],
-   "vurus": 1,
-   "move": {
-    "ty": 0.03
    }
   },
   {
@@ -162,13 +102,25 @@
   {
    "file": "/home/claude/motifo-medya/kaynak/PROJELER/AVANOS HAMAM/1.jpg",
    "win": [
-    0.78,
-    0.3,
-    1.5
+    0.86,
+    0.5,
+    1.0
+   ],
+   "vurus": 2,
+   "move": {
+    "tx": -0.03
+   }
+  },
+  {
+   "file": "/home/claude/motifo-medya/kaynak/PROJELER/AVANOS HAMAM/3.jpg",
+   "win": [
+    0.6,
+    0.6,
+    1.4
    ],
    "vurus": 1,
    "move": {
-    "tx": -0.03
+    "dolly": 0.05
    }
   },
   {
