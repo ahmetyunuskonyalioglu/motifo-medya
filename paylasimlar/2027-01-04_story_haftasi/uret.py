@@ -28,7 +28,7 @@ def avanos_video():
     src=crop_render(P+'AVANOS HAMAM/19.jpg').convert('RGB')   # düşük çözünürlük → zoom yok, tam görsel (Ahmet 2.1.2027)
     N=int(7.5*30); A=tam_kare_frames(src,N,{'dolly':0.04})
     for i in range(N):
-        a=ease((i/30-0.6)/0.9); f=logo_ekle(kunye(next(A),a,'Avanos Hamam','Kapadokya',y=1585),a,w=160,y=1685)   # Ahmet: logo aşağıda; konum Kapadokya
+        a=ease((i/30-0.6)/0.9); f=logo_ekle(kunye(next(A),a,'Avanos Hamam','Kapadokya',y=1550),a,w=225,y=1660)   # Ahmet: logo aşağıda; konum Kapadokya
         f.save(f'{tmp}/f{i:05d}.jpg',quality=93)
     muzik_sf.parca(O+'avanos.wav',N/30+0.3,N/30-1.6,'lounge2',root=65,bpm=116,seed=4)   # gerçek enstrüman, lounge tarzı, farklı melodi
     muzik.kaydet(R+'/muzik_kayit.json','story_avanos_kemer','sf_lounge2',65,'lounge2',4)
