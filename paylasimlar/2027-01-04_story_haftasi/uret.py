@@ -9,12 +9,12 @@ from cropframe import crop_render
 from PIL import Image,ImageDraw,ImageFont
 O=os.path.dirname(os.path.abspath(__file__))+'/'; P=R+'/kaynak/PROJELER/'
 SW,SH=1080,1920; CREAM_BG=(244,240,234)
-def kunye(fr,a,ust,alt):
+def kunye(fr,a,ust,alt,y=SH-250):
     fr=fr.convert('RGBA'); g=Image.new('L',(1,256)); [g.putpixel((0,i),int(150*max(0,(i-170)/86)**1.6)) for i in range(256)]
     sh=Image.new('RGBA',fr.size,(14,12,10,0)); sh.putalpha(g.resize(fr.size).point(lambda v:int(v*a))); fr.alpha_composite(sh)
     d=ImageDraw.Draw(fr,'RGBA')
-    d.text((SW//2,SH-250),ust,font=ImageFont.truetype(I.SERIF_I,84),fill=(255,255,255,int(250*a)),anchor='ms')
-    I.track(d,(SW//2,SH-200),I.up(alt),ImageFont.truetype(I.INTER_M,24),(255,255,255,int(200*a)),7,'m')
+    d.text((SW//2,y),ust,font=ImageFont.truetype(I.SERIF_I,84),fill=(255,255,255,int(250*a)),anchor='ms')
+    I.track(d,(SW//2,y+50),I.up(alt),ImageFont.truetype(I.INTER_M,24),(255,255,255,int(200*a)),7,'m')
     return fr.convert('RGB')
 def logo_ekle(fr,a,w=250,y=110):
     # Ahmet 2.1.2027: proje story'sinde logo + proje adı görünsün. Altın logo renklerine dokunulmaz (sadece giriş saydamlığı).
@@ -28,7 +28,7 @@ def avanos_video():
     src=crop_render(P+'AVANOS HAMAM/19.jpg').convert('RGB')   # düşük çözünürlük → zoom yok, tam görsel (Ahmet 2.1.2027)
     N=int(7.5*30); A=tam_kare_frames(src,N,{'dolly':0.04})
     for i in range(N):
-        a=ease((i/30-0.6)/0.9); f=logo_ekle(kunye(next(A),a,'Avanos Hamam',''),a)
+        a=ease((i/30-0.6)/0.9); f=logo_ekle(kunye(next(A),a,'Avanos Hamam','Kapadokya',y=1585),a,w=160,y=1685)   # Ahmet: logo aşağıda; konum Kapadokya
         f.save(f'{tmp}/f{i:05d}.jpg',quality=93)
     muzik_sf.parca(O+'avanos.wav',N/30+0.3,N/30-1.6,'lounge2',root=65,bpm=116,seed=4)   # gerçek enstrüman, lounge tarzı, farklı melodi
     muzik.kaydet(R+'/muzik_kayit.json','story_avanos_kemer','sf_lounge2',65,'lounge2',4)
