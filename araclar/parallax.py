@@ -43,3 +43,14 @@ def shot_frames(img,win,N,move,out=(1080,1920),guc=0.35):
         f=cv2.remap(S,mx,my,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
         ox=(big[0]-W)//2; oy=(big[1]-H)//2
         yield Image.fromarray(f[oy:oy+H,ox:ox+W])
+def tam_kare_frames(img,N,move,out=(1080,1920),guc=0.35):
+    """DÜŞÜK ÇÖZÜNÜRLÜKLÜ kaynaklar için (Ahmet 2.1.2027): görsel KIRPILMADAN/zoom'suz, tam haliyle ekran genişliğine
+    oturur; üst/alt boşluk aynı görselin bulanık, koyulaştırılmış hali. Hafif derinlik hareketi sadece görselin içinde."""
+    from PIL import ImageFilter, ImageEnhance
+    W,H=out; fh=int(round(W*img.height/img.width)); fh=min(fh,H)
+    s=max(W/img.width,H/img.height); bg=img.resize((int(img.width*s)+1,int(img.height*s)+1),Image.LANCZOS)
+    bx=(bg.width-W)//2; by=(bg.height-H)//2; bg=bg.crop((bx,by,bx+W,by+H)).filter(ImageFilter.GaussianBlur(40))
+    bg=ImageEnhance.Brightness(bg).enhance(0.55)
+    y=(H-fh)//2
+    for f in shot_frames(img,(0.5,0.5,1.0),N,move,out=(W,fh),guc=guc):
+        c=bg.copy(); c.paste(f,(0,y)); yield c

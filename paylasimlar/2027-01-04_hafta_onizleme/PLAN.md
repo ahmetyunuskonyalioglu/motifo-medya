@@ -5,11 +5,11 @@ Ahmet'in düzeltmeleri (2.1.2027): fazla eskiz → iki kapak RENDER; kapakta pro
 | Gün | Saat | Tip | Dosya | Kapak |
 |---|---|---|---|---|
 | Pzt 04.01 | 11:00 | Story (video) | 2027-01-04_story_haftasi/1_pzt_avanos_kemer.mp4 | — |
-| Sal 05.01 | 18:00 | Reels (ritmik, 11 kesme: 8 genel + 3 yakın, yazısız) | 2027-01-05_avanos_ritmik_reels/avanos_ritmik_reels.mp4 + reels_kapak.jpg | RENDER, yazısız |
+| Sal 05.01 | 18:00 | Reels (ritmik, 9 kesme, tam görsel — düşük çözünürlük olduğu için zoom yok, yazısız) | 2027-01-05_avanos_ritmik_reels/avanos_ritmik_reels.mp4 + reels_kapak.jpg | RENDER, yazısız |
 | Çar 06.01 | 11:00 | Story | 2027-01-04_story_haftasi/2_car_avanos_reels_duyuru.jpg | — |
 | Per 07.01 | 10:00 | Tasarım karuseli (5) | 2027-01-07_aden_cephe_karusel/01–05.jpg (4:5) | RENDER, sadece '№ 36' |
 | Cum 08.01 | 11:00 | Story | 2027-01-04_story_haftasi/3_cum_aden_karusel_duyuru.jpg | — |
-Kaynaklar: AVANOS HAMAM 1 (kapak), 2, 3, 4, 7, 12, 24 (GERÇEK DETAY: Lanczos x4, uydurma yok, derinlik 0.35; 'Aladdin' yazısı ve tabelalar kadraj dışı) + 19 (story, aynı yöntem);
+Kaynaklar: AVANOS HAMAM 7 (kapak), 1, 3, 4, 5, 6, 9, 12, 24 (tam görsel, kırpma/büyütme yok, derinlik 0.35; 'Aladdin' yazısı ve tabelalar kadraj dışı) + 19 (story, tam görsel);
 ADEN REZİDANS 2: 15 (kapak), 13, 11, 9, 16 (3576 px, SR'siz). Hepsi ilk kez; IG arşivi dhash ≥61.
 Not: Kasım'da hazırlanıp paylaşılmamış Avanos reels'i (2026-11-03) 19'u da kullanıyordu; o paket artık kullanılmamalı.
 Müzik: reels keman_ritmik 64 dorian tohum 193 (116 BPM); story keman 62 dorian tohum 191.

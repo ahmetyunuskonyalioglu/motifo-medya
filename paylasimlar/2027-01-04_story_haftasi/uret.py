@@ -4,7 +4,8 @@
 import sys,os,shutil,subprocess
 R='/home/claude/motifo-medya'; sys.path.insert(0,R+'/araclar')
 import izgara as I, muzik, sr
-from parallax import shot_frames, ease
+from parallax import shot_frames, tam_kare_frames, ease
+from cropframe import crop_render
 from PIL import Image,ImageDraw,ImageFont
 O=os.path.dirname(os.path.abspath(__file__))+'/'; P=R+'/kaynak/PROJELER/'
 SW,SH=1080,1920; CREAM_BG=(244,240,234)
@@ -17,8 +18,8 @@ def kunye(fr,a,ust,alt):
     return fr.convert('RGB')
 def avanos_video():
     tmp='/home/claude/st_avanos'; shutil.rmtree(tmp,ignore_errors=True); os.makedirs(tmp)
-    src=Image.open(sr.buyut(P+'AVANOS HAMAM/19.jpg')).convert('RGB')
-    N=int(7.5*30); A=shot_frames(src,(0.50,0.50,1.0),N,{'dolly':0.07,'ty':-0.015})
+    src=crop_render(P+'AVANOS HAMAM/19.jpg').convert('RGB')   # düşük çözünürlük → zoom yok, tam görsel (Ahmet 2.1.2027)
+    N=int(7.5*30); A=tam_kare_frames(src,N,{'dolly':0.04})
     for i in range(N):
         f=kunye(next(A),ease((i/30-0.6)/0.9),'','')
         f.save(f'{tmp}/f{i:05d}.jpg',quality=93)
