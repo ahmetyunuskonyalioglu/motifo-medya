@@ -16,19 +16,31 @@ def kunye(fr,a,ust,alt,y=SH-250):
     d.text((SW//2,y),ust,font=ImageFont.truetype(I.SERIF_I,84),fill=(255,255,255,int(250*a)),anchor='ms')
     I.track(d,(SW//2,y+50),I.up(alt),ImageFont.truetype(I.INTER_M,24),(255,255,255,int(200*a)),7,'m')
     return fr.convert('RGB')
-def logo_ekle(fr,a,w=250,y=110):
-    # Ahmet 2.1.2027: proje story'sinde logo + proje adı görünsün. Altın logo renklerine dokunulmaz (sadece giriş saydamlığı).
+def logo_ekle(fr,a,govde=270,y=1500):
+    """Ahmet 2.1.2027: proje story'sinde proje adı + altında altın logo. Logo renklerine dokunulmaz (gölgesi dahil, olduğu gibi);
+    boyut ve yatay ortalama GÖVDEYE göre (dosyadaki gölge sağa/aşağı taşıyor — tüm kutuya göre ortalamak logoyu sola kaydırıp küçültüyordu)."""
     global _LOGO
     if '_LOGO' not in globals():
-        lg=Image.open(R+'/marka/logo_altin.png').convert('RGBA'); lg=lg.crop(lg.getbbox()); lg.thumbnail((w,w),Image.LANCZOS); _LOGO=lg
-    fr=fr.convert('RGBA'); lg=_LOGO.copy(); lg.putalpha(lg.getchannel('A').point(lambda v:int(v*a)))
-    fr.alpha_composite(lg,((SW-lg.width)//2,y)); return fr.convert('RGB')
+        import numpy as np
+        lg=Image.open(R+'/marka/logo_altin.png').convert('RGBA'); bb=lg.getbbox(); lg=lg.crop(bb)
+        A=np.array(lg.getchannel('A')); ys,xs=np.where(A>128)
+        s=govde/(xs.max()-xs.min()+1); lg=lg.resize((round(lg.width*s),round(lg.height*s)),Image.LANCZOS)
+        _LOGO=(lg,(xs.min()+xs.max())/2*s,ys.min()*s,(ys.max()-ys.min())*s)
+    lg,cx,top,h=_LOGO; fr=fr.convert('RGBA'); l2=lg.copy(); l2.putalpha(l2.getchannel('A').point(lambda v:int(v*a)))
+    fr.alpha_composite(l2,(round(SW/2-cx),round(y-top))); return fr.convert('RGB')
+def alt_blok(fr,a,ad,yer,ust=1335):
+    """Görselin altındaki alana ortalı blok: proje adı (serif italik) + konum (aralıklı küçük harf) + logo."""
+    fr=fr.convert('RGBA'); d=ImageDraw.Draw(fr,'RGBA')
+    f1=ImageFont.truetype(I.SERIF_I,92); f2=ImageFont.truetype(I.INTER_M,28)
+    d.text((SW//2,ust),ad,font=f1,fill=(255,255,255,int(250*a)),anchor='mt')
+    if yer: I.track(d,(SW//2,ust+122),I.up(yer),f2,(255,255,255,int(215*a)),8,'m')
+    return logo_ekle(fr.convert('RGB'),a,govde=270,y=ust+190)
 def avanos_video():
     tmp='/home/claude/st_avanos'; shutil.rmtree(tmp,ignore_errors=True); os.makedirs(tmp)
     src=crop_render(P+'AVANOS HAMAM/19.jpg').convert('RGB')   # düşük çözünürlük → zoom yok, tam görsel (Ahmet 2.1.2027)
-    N=int(7.5*30); A=tam_kare_frames(src,N,{'dolly':0.04})
+    N=int(7.5*30); A=tam_kare_frames(src,N,{'dolly':0.04},y=240)   # görsel yukarıda, altta yazı+logo alanı
     for i in range(N):
-        a=ease((i/30-0.6)/0.9); f=logo_ekle(kunye(next(A),a,'Avanos Hamam','Kapadokya',y=1550),a,w=225,y=1660)   # Ahmet: logo aşağıda; konum Kapadokya
+        a=ease((i/30-0.6)/0.9); f=alt_blok(next(A),a,'Avanos Hamam','Kapadokya')   # Ahmet: ad + konum + altta büyük, ortalı logo
         f.save(f'{tmp}/f{i:05d}.jpg',quality=93)
     muzik_sf.parca(O+'avanos.wav',N/30+0.3,N/30-1.6,'lounge2',root=65,bpm=116,seed=4)   # gerçek enstrüman, lounge tarzı, farklı melodi
     muzik.kaydet(R+'/muzik_kayit.json','story_avanos_kemer','sf_lounge2',65,'lounge2',4)
