@@ -20,7 +20,7 @@ def avanos_video():
     src=Image.open(sr.buyut(P+'AVANOS HAMAM/19.jpg')).convert('RGB')
     N=int(7.5*30); A=shot_frames(src,(0.50,0.50,1.0),N,{'dolly':0.07,'ty':-0.015})
     for i in range(N):
-        f=kunye(next(A),ease((i/30-0.6)/0.9),'Kemer ve mermer','hamam  ·  ılıklık')
+        f=kunye(next(A),ease((i/30-0.6)/0.9),'','')
         f.save(f'{tmp}/f{i:05d}.jpg',quality=93)
     muzik.keman(O+'avanos.wav',N/30+0.3,[2.5,5.0],end_at=N/30,root=62,scale='dorian',bpm=60,seed=191)
     muzik.kaydet(R+'/muzik_kayit.json','story_avanos_kemer','keman',62,'dorian',191)
@@ -36,6 +36,6 @@ def duyuru(src,etiket,baslik,satir,out):
 if __name__=='__main__':
     if 'video' in sys.argv: avanos_video()
     Y=R+'/paylasimlar/'
-    duyuru(Image.open(Y+'2027-01-05_oyster_ritmik_reels/izgara_34.jpg'),'YENİ REELS','Kemer ve ışık','Bir mağaza, detay detay.','2_car_oyster_reels_duyuru.jpg')
-    duyuru(Image.open(Y+'2027-01-07_aden_cephe_karusel/izgara_34/01.jpg'),'YENİ GÖNDERİ','Cephe','Bir bina, beş karede.','3_cum_aden_karusel_duyuru.jpg')
+    duyuru(Image.open(Y+'2027-01-05_oyster_ritmik_reels/izgara_34.jpg'),'YENİ REELS','Profilde.','','2_car_oyster_reels_duyuru.jpg')
+    duyuru(Image.open(Y+'2027-01-07_aden_cephe_karusel/izgara_34/01.jpg'),'YENİ GÖNDERİ','Profilde.','','3_cum_aden_karusel_duyuru.jpg')
     print('ok')

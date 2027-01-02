@@ -16,11 +16,11 @@ GitHub deposu ahmetyunuskonyalioglu/motifo-medya → CLAUDE.md (asıl kaynak). �
 - En üstte 3'lü sabit panorama (şu an Florya gece); zamanla başka projeyle değişir.
 - Altında 4'lü döngü: render, render, koyu zeminde altın eskiz, krem zeminde eskiz → çizimler çapraz iner, "gelişigüzel ama planlı".
 - Render kapakları dönüşümlü: çerçeveli+sol alt künye / yazısız / alt orta / dergi / ince kenar. Hepsi aynı olmaz.
-- Kapaklarda proje adı YAZILMAZ (2.1.2027): görseller tekrar paylaşılacak; kapak yazısız ya da sadece mekân/tür etiketi ('Cephe', 'Mağaza içi').
+- Kapaklarda proje adı YAZILMAZ (2.1.2027): görseller tekrar paylaşılacak; görseli anlatan yazı da yok ('Cephe', 'Akşam'…); kapak yazısız ya da sadece '№ 36'. İç sayfalarda etiket yok.
 - Format 3:4 (1080x1440), gönderiler karusel (tek kare paylaşılmaz).
 
 ## Gönderi yapıları
-- Tasarım karuseli: kapak → (kapak eskizse) eskizden render'a geçiş sayfası → tam ekran renderlar, köşede tek küçük etiket.
+- Tasarım karuseli: kapak → (kapak eskizse) eskizden render'a geçiş sayfası → tam ekran renderlar, etiketsiz (sadece sayfa no).
 - BİM karuseli (3 sayfa): 1) eskiz kapak + tek kurumsal manşet (ör. "Süperpoze, üç boyutta." / "Bütçe, ilk çizgide belli." / "Tasarım ve uygulama, aynı modelde.") 2) orijinal BİM görüntüsü, siyah kesitler betonarme dolgulu, mevcut borulara şematik etiketler (pis su kolonu, ısıtma hattı, şebeke suyu, altyapı bağlantısı, tesisat şaftı) 3) BİM animasyonu.
 - Sahte eleman (radyatör, kollektör vb.) EKLENMEZ — "oyuncak gibi".
 - Yazı kuralı: paragraf yok; kapakta tek kısa manşet; açıklama 1 cümle + etiketler.
