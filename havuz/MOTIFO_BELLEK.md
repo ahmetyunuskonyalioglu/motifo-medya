@@ -16,7 +16,7 @@ GitHub deposu ahmetyunuskonyalioglu/motifo-medya → CLAUDE.md (asıl kaynak). �
 - En üstte 3'lü sabit panorama (şu an Florya gece); zamanla başka projeyle değişir.
 - Altında 4'lü döngü: render, render, koyu zeminde altın eskiz, krem zeminde eskiz → çizimler çapraz iner, "gelişigüzel ama planlı".
 - Render kapakları dönüşümlü: çerçeveli+sol alt künye / yazısız / alt orta / dergi / ince kenar. Hepsi aynı olmaz.
-- Reels müziği Instagram kütüphanesinden enstrümantal parça (Metricool ile); kodla üretilen müzik kullanılmaz. Örnek firmanın parçalarının aynısı değil.
+- Müzik: gerçek enstrüman örnekleriyle (araclar/muzik_sf.py, FluidR3 SoundFont) 'lounge' tarzı; Ahmet beğendi. Sentez keman vb. kullanılmaz. Her videoda farklı ton/tohum.
 - Zoom sadece yüksek çözünürlüklü (~3600 px) görsellerde; düşük çözünürlüklüler videoda kırpılmadan tam görsel (ortada, arka bulanık).
 - Büyütmede doku uydurma yok (gerçek detay: Lanczos); derinlik hareketi hafif (kenar yırtılması olmasın).
 - Reels genel mekân ağırlıklı; yakın zoom sadece ara ara (~her 3–4 kesmede 1).

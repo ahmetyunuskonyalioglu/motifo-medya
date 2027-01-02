@@ -239,18 +239,18 @@
    "tohum": 179
   },
   {
-   "video": "story_avanos_kemer",
-   "stil": "keman",
+   "video": "avanos_ritmik_reels",
+   "stil": "sf_lounge",
    "ton": 62,
-   "mod": "dorian",
-   "tohum": 191
+   "mod": "lounge",
+   "tohum": 1
   },
   {
-   "video": "avanos_ritmik_reels",
-   "stil": "keman_ritmik",
-   "ton": 64,
-   "mod": "dorian",
-   "tohum": 193
+   "video": "story_avanos_kemer",
+   "stil": "sf_lounge2",
+   "ton": 65,
+   "mod": "lounge2",
+   "tohum": 4
   }
  ]
 }

@@ -3,7 +3,7 @@
 # Duyurularda yeni kaynak kullanılmaz (kendi gönderilerinin 3:4 kapağı).
 import sys,os,shutil,subprocess
 R='/home/claude/motifo-medya'; sys.path.insert(0,R+'/araclar')
-import izgara as I, muzik, sr
+import izgara as I, muzik, muzik_sf, sr
 from parallax import shot_frames, tam_kare_frames, ease
 from cropframe import crop_render
 from PIL import Image,ImageDraw,ImageFont
@@ -23,8 +23,8 @@ def avanos_video():
     for i in range(N):
         f=kunye(next(A),ease((i/30-0.6)/0.9),'','')
         f.save(f'{tmp}/f{i:05d}.jpg',quality=93)
-    muzik.keman(O+'avanos.wav',N/30+0.3,[2.5,5.0],end_at=N/30,root=62,scale='dorian',bpm=60,seed=191)
-    muzik.kaydet(R+'/muzik_kayit.json','story_avanos_kemer','keman',62,'dorian',191)
+    muzik_sf.parca(O+'avanos.wav',N/30+0.3,N/30-1.6,'lounge2',root=65,bpm=116,seed=4)   # gerçek enstrüman, lounge tarzı, farklı melodi
+    muzik.kaydet(R+'/muzik_kayit.json','story_avanos_kemer','sf_lounge2',65,'lounge2',4)
     subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate','30','-i',f'{tmp}/f%05d.jpg','-i',O+'avanos.wav','-c:v','libx264','-preset','veryfast','-pix_fmt','yuv420p','-crf','18','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',O+'1_pzt_avanos_kemer.mp4'],check=True)
 def duyuru(src,etiket,baslik,satir,out):
     im=Image.new('RGB',(SW,SH),CREAM_BG); d=ImageDraw.Draw(im)

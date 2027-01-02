@@ -5,7 +5,7 @@
 # Tezgâhtaki 'Aladdin' yazısı ve yön tabelaları kadraj dışında. Kapak: RENDER, yazısız (yok) — proje adı ve tarif yok (Ahmet 2.1.2027).
 import sys,os,json,subprocess
 R='/home/claude/motifo-medya'; sys.path.insert(0,R+'/araclar')
-import muzik, izgara as I, sr, ritmik_reel
+import muzik, muzik_sf, izgara as I, sr, ritmik_reel
 from PIL import Image,ImageFilter
 P=R+'/kaynak/PROJELER/AVANOS HAMAM/'; O=os.path.dirname(os.path.abspath(__file__))+'/'
 BPM=116
@@ -29,8 +29,8 @@ def main():
     n=len(os.listdir(fr)); beat=60/BPM; icerik=sum(v for *_,v,_ in K)*beat
     dur=n/30+0.4; cuts=[]; t=0
     for *_,v,_ in K: cuts.append(t); t+=v*beat
-    muzik.keman_ritmik(O+'muzik.wav',dur,cuts[1:],end_at=icerik,root=64,scale='dorian',bpm=BPM,seed=193)
-    muzik.kaydet(R+'/muzik_kayit.json','avanos_ritmik_reels','keman_ritmik',64,'dorian',193)
+    muzik_sf.parca(O+'muzik.wav',dur,icerik,'lounge',root=62,bpm=BPM,seed=1)   # gerçek enstrüman örnekleri (Ahmet seçti: lounge)
+    muzik.kaydet(R+'/muzik_kayit.json','avanos_ritmik_reels','sf_lounge',62,'lounge',1)
     subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate','30','-i',f'{fr}/f%05d.jpg','-i',O+'muzik.wav','-c:v','libx264','-preset','veryfast','-pix_fmt','yuv420p','-crf','18','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',O+'avanos_ritmik_reels.mp4'],check=True)
     kapak()
     open(O+'aciklama.txt','w').write("Taş duvarlar, el dokuması halılar ve fenerlerin sıcak ışığıyla kurulan bir hamam.\n\n#içmimari #hamamtasarımı #spadesign #interiordesign #MotifoMimarlık")

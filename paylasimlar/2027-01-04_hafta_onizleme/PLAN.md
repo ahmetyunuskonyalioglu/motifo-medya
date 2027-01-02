@@ -12,4 +12,4 @@ Ahmet'in düzeltmeleri (2.1.2027): fazla eskiz → iki kapak RENDER; kapakta pro
 Kaynaklar: AVANOS HAMAM 7 (kapak), 1, 3, 4, 5, 6, 9, 12, 24 (tam görsel, kırpma/büyütme yok, derinlik 0.35; 'Aladdin' yazısı ve tabelalar kadraj dışı) + 19 (story, tam görsel);
 ADEN REZİDANS 2: 15 (kapak), 13, 11, 9, 16 (3576 px, SR'siz). Hepsi ilk kez; IG arşivi dhash ≥61.
 Not: Kasım'da hazırlanıp paylaşılmamış Avanos reels'i (2026-11-03) 19'u da kullanıyordu; o paket artık kullanılmamalı.
-Müzik: reels keman_ritmik 64 dorian tohum 193 (116 BPM); story keman 62 dorian tohum 191.
+Müzik: gerçek enstrüman örnekleri (muzik_sf) — reels 'lounge' ton 62 tohum 1 (116 BPM, Ahmet seçti); story 'lounge2' ton 65 tohum 4.
