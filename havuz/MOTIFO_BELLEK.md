@@ -16,6 +16,7 @@ GitHub deposu ahmetyunuskonyalioglu/motifo-medya → CLAUDE.md (asıl kaynak). �
 - En üstte 3'lü sabit panorama (şu an Florya gece); zamanla başka projeyle değişir.
 - Altında 4'lü döngü: render, render, koyu zeminde altın eskiz, krem zeminde eskiz → çizimler çapraz iner, "gelişigüzel ama planlı".
 - Render kapakları dönüşümlü: çerçeveli+sol alt künye / yazısız / alt orta / dergi / ince kenar. Hepsi aynı olmaz.
+- Kapaklarda proje adı YAZILMAZ (2.1.2027): görseller tekrar paylaşılacak; kapak yazısız ya da sadece mekân/tür etiketi ('Cephe', 'Mağaza içi').
 - Format 3:4 (1080x1440), gönderiler karusel (tek kare paylaşılmaz).
 
 ## Gönderi yapıları

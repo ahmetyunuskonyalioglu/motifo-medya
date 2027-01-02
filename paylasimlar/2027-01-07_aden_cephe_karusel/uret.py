@@ -1,5 +1,5 @@
 # Aden Rezidans — cephe karuseli. Konum bilinmiyor → yazılmaz.
-# Kapak: RENDER (şablon: cerceve) — Ahmet 2.1.2027: 'anasayfada aşırı fazla eskiz' → eskiz kapak + geçiş sayfası yerine render kapak.
+# Kapak: RENDER (şablon: alt_orta, sadece 'Cephe') — Ahmet 2.1.2027: 'anasayfada aşırı fazla eskiz' → eskiz kapak + geçiş sayfası yerine render kapak.
 # Akış: 1 render kapak → tam ekran renderlar (sade_sayfa, tek küçük etiket).
 # Kaynaklar 'ADEN REZİDANS 2' 3600 px → cropframe ile şablon kırpılır, SR'siz (CLAUDE.md). Ekim/Kasım'da kullanılan
 # 1,2,3,6,7,8,10,14 kullanılmadı; IG arşiviyle dhash mesafesi ≥61 (yeni). 12 (sadece kemer ışığı) ve 4/5 (yatak odası) dışarıda.
@@ -33,7 +33,7 @@ SAY=[('13.jpg','Giriş kemeri',0.50,0.5,1.0),
      ('9.jpg','Sokak cephesi',0.20,0.22,1.35),
      ('16.jpg','Akşam',0.50,0.5,1.0)]
 top=len(SAY)+1
-kap=I.sade(P+KAP[0],36,'Aden Rezidans','Cephe · Konut',stil='cerceve',fx=KAP[1])
+kap=I.sade(P+KAP[0],36,'Cephe','Konut',stil='alt_orta',fx=KAP[1])  # kapakta proje adı yok (Ahmet 2.1.2027)
 ims=[(kap,KAP[0])]+[(I.sade_sayfa(kirp(f,fx,fy,z),e,sayfa=i+2,toplam=top),f) for i,(f,e,fx,fy,z) in enumerate(SAY)]
 for i,(im,f) in enumerate(ims):
     im.save(O+f'izgara_34/{i+1:02d}.jpg',quality=93)

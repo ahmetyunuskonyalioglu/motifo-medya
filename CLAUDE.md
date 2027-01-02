@@ -32,7 +32,8 @@ Sahibi: Ahmet (ahmetyunuskonyalioglu). Dil: Türkçe. Ahmet'e her zaman sade, k�
   - Her yeni paylaşımda döngüde sıradaki tip kullanılır; son tip `paylasimlar/izgara_sirasi.json` içinde tutulur.
 - Ahmet sade, tam ekran görsel kapakları seviyor (araclar/izgara.py `sade`/`gorsel`); "fazla tasarım" kapakları (palet, paspartu, kemer vb.) beğenmedi.
 - Aynı proje farklı görsellerle tekrar tekrar paylaşılabilir (daha çok proje varmış gibi durur); sadece aynı GÖRSEL tekrar edilmez.
-- Kapaklar HER gönderide aynı olmaz: şablon ailesi dönüşümlü kullanılır (izgara.py `tile`/`sade`: cerceve, yok=yazısız, alt_orta, dergi, kenar, eskiz, yari=yarı eskiz, BİM). Yan yana aynı şablon gelmez; aynı proje tekrarında farklı şablon + farklı görsel + farklı künye (ör. 'Bar · Ataşehir'). Ortak dil: aynı yazı tipleri, krem/altın tonlar, açık kareler (eskiz/BİM) ~her 4 gönderide 1. Örnek: paylasimlar/izgara_tasarimi/karma_sablonlar.json
+- Kapaklar HER gönderide aynı olmaz: şablon ailesi dönüşümlü kullanılır (izgara.py `tile`/`sade`: cerceve, yok=yazısız, alt_orta, dergi, kenar, eskiz, yari=yarı eskiz, BİM). Yan yana aynı şablon gelmez; aynı proje tekrarında farklı şablon + farklı görsel.
+- **KAPAKTA PROJE İSMİ YOK (Ahmet, 2.1.2027):** ızgarada görünen kapaklara (gönderi, karusel, reels kapağı, ızgara önizlemesi) proje adı (Oyster Pırlanta, Aden Rezidans, Florya Mavikoru…) YAZILMAZ; görseller tekrar tekrar paylaşılacağı için isimden tekrar anlaşılmasın. Kapak ya yazısız (`yok`) ya da sadece mekân/tür etiketi (ör. 'Cephe', 'Mağaza içi', 'Yatak odası', 'Konut') + numara. Story duyurularında da proje adı başlık yapılmaz. Açıklama metninde proje adı kalabilir. Ortak dil: aynı yazı tipleri, krem/altın tonlar, açık kareler (eskiz/BİM) ~her 4 gönderide 1. Örnek: paylasimlar/izgara_tasarimi/karma_sablonlar.json
 - Üstte 3'lü sabit panorama (şimdilik Florya); zamanla başka projeyle değişebilir. Düzeni kapak tasarımı değil, sıralama kurar (koyu/açık dönüşümlü).
 - Önizleme: `araclar/profil_mock.py spec.json çıktı` (örnekler paylasimlar/izgara_tasarimi/).
 
@@ -65,7 +66,7 @@ Sahibi: Ahmet (ahmetyunuskonyalioglu). Dil: Türkçe. Ahmet'e her zaman sade, k�
 
 ## Araçlar
 - **Netlik:** küçük kaynaklar `araclar/sr.py` (Real-ESRGAN x4, torch'suz numpy; ağırlık /home/claude/models/realesr-general-x4v3.pth, GitHub release'ten curl ile) ile büyütülür; reel spec'te `"sr": true`. Yakınlaştırılmış kadrajlar ASLA büyütmesiz kullanılmaz.
-- **Reels müziği:** detay/iç mekân reels'inde `muzik.keman_ritmik` (~118 BPM, yumuşak 4/4 + bas + keman; referans havuz 2026-10-15_01). Reels kapağı `izgara.reel_kapak` (9:16, ortadaki 3:4'te çerçeve + künye), IG web'de 'Kapak fotoğrafı → Bilgisayardan seç' ile yüklenir.
+- **Reels müziği:** detay/iç mekân reels'inde `muzik.keman_ritmik` (~118 BPM, yumuşak 4/4 + bas + keman; referans havuz 2026-10-15_01). Reels kapağı `izgara.reel_kapak` (9:16, ortadaki 3:4'te çerçeve + künye; künyede proje adı yok), IG web'de 'Kapak fotoğrafı → Bilgisayardan seç' ile yüklenir.
 - Derinlik modeli: `curl -sL -o /home/claude/models/da2s.onnx https://github.com/fabio-sim/Depth-Anything-ONNX/releases/download/v2.0.0/depth_anything_v2_vits.onnx` (onnxruntime kurulu)
 - `araclar/reel.py spec.json out` → kareler; `araclar/ses_reel.py` → müzik; ffmpeg ile birleştir (örnek: `araclar/ornek_reels_spec.json`)
 - `araclar/karusel.py spec.json outdir` → 1080x1350 editoryal karusel (örnek: `araclar/ornek_karusel_spec.json`)
