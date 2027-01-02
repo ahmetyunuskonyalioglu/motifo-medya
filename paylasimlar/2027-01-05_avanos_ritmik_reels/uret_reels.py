@@ -1,5 +1,5 @@
 # Avanos Hamam — ritmik detay reels (havuz 2026-10-15_01): taş duvar, halı kaplı tezgâh, sivri kemerler, fenerler, ahşap kemerli kapılar;
-# vuruşa oturan kesmeler (0,5–2 vuruş), her kesmede kısa derinlikli hareket, ortada sabit daktilo satırı.
+# vuruşa oturan kesmeler (0,5–2 vuruş), her kesmede kısa derinlikli hareket, videoda yazı yok (Ahmet 2.1.2027).
 # Kaynaklar 1080 px (şablonlu) → cropframe + sr.py x4. Hiç kullanılmamış kareler: 1, 2, 3, 4, 7, 12, 14, 24
 # (Kasım'daki paylaşılmamış Avanos reels'inin 8/16/19/20/21/22'si ve Aralık karuselinin kareleri kullanılmadı).
 # Tezgâhtaki 'Aladdin' yazısı ve yön tabelaları kadraj dışında. Kapak: RENDER, yazısız (yok) — proje adı ve tarif yok (Ahmet 2.1.2027).
@@ -25,7 +25,7 @@ K=[('1.jpg',(0.55,0.50,1.0),2,{'dolly':0.06}),       # fenerli oturma alanı, ge
    ('1.jpg',(0.78,0.30,1.5),1,{'tx':-0.03}),          # pencere perdeleri
    ('24.jpg',(0.45,0.50,1.0),2,{'dolly':0.08})]       # final: kemer ve mermer zemin
 def main():
-    sp={'bpm':BPM,'sabit_yazi':'taş, halı ve sıcak ışık.','logo_end':R+'/marka/logo_kapanis_kareleri',
+    sp={'bpm':BPM,'sabit_yazi':'','logo_end':R+'/marka/logo_kapanis_kareleri',
         'kesmeler':[{'file':P+f,'win':list(w),'vurus':v,'move':m} for f,w,v,m in K]}
     json.dump(sp,open(O+'spec.json','w'),indent=1,ensure_ascii=False)
     tmp='/home/claude/avanos_ritmik'; ritmik_reel.main(O+'spec.json',tmp); fr=tmp+'_fr'

@@ -1,5 +1,5 @@
 # Oyster Pırlanta (Kayseri İldem) — ritmik detay reels (havuz 2026-10-15_01): kemerler, delikli bakır kolon, yuvarlak nişler,
-# sarkıt lambalar; vuruşa oturan kesmeler (0,5–2 vuruş), her kesmede kısa derinlikli hareket, ortada sabit daktilo satırı.
+# sarkıt lambalar; vuruşa oturan kesmeler (0,5–2 vuruş), her kesmede kısa derinlikli hareket, videoda yazı yok (Ahmet 2.1.2027).
 # Kaynaklar 1080 px (şablonlu) → cropframe + sr.py x4 (CLAUDE.md: yakın kadrajlar büyütmesiz kullanılmaz).
 # Kullanılmamış kareler: 4, 6, 7, 9, 11, 12, 13 (IG arşivi dhash ≥64). Ekim reels'i ve Aralık karuseli 'Yeni klasör' serisini kullandı.
 # Kapak: RENDER (şablon: yok = yazısız) — Ahmet 2.1.2027: 'anasayfada aşırı fazla eskiz' → eskiz kapak yerine render. 9:16 içinde ortadaki 3:4.
@@ -27,7 +27,7 @@ K=[('13.jpg',(0.45,0.50,1.0),2,{'dolly':0.06}),       # genel: delikli kolon, te
    ('11.jpg',(0.80,0.55,1.6),0.5,{'tx':-0.03}),       # yuvarlak niş
    ('13.jpg',(0.62,0.50,1.0),2,{'dolly':0.08})]       # final: kolon ve logo duvarı
 def main():
-    sp={'bpm':BPM,'sabit_yazi':'kemerlerle çerçevelenen ışık.','logo_end':R+'/marka/logo_kapanis_kareleri',
+    sp={'bpm':BPM,'sabit_yazi':'','logo_end':R+'/marka/logo_kapanis_kareleri',
         'kesmeler':[{'file':P+f,'win':list(w),'vurus':v,'move':m} for f,w,v,m in K]}
     json.dump(sp,open(O+'spec.json','w'),indent=1,ensure_ascii=False)
     tmp='/home/claude/oyster_ritmik'; ritmik_reel.main(O+'spec.json',tmp); fr=tmp+'_fr'

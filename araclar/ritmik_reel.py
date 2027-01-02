@@ -1,4 +1,4 @@
-# Ritmik detay reels (havuz örneği 2026-10-15_01): vuruşa oturan sert kesmeler, kısa derinlikli hareket, sabit daktilo satırı
+# Ritmik detay reels (havuz örneği 2026-10-15_01): vuruşa oturan sert kesmeler, kısa derinlikli hareket (sabit_yazi boş bırakılır: videoda yazı yok, Ahmet 2.1.2027)
 import sys,os,json,shutil
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from parallax import shot_frames, ease
