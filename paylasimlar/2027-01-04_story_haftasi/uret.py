@@ -36,15 +36,25 @@ def alt_blok(fr,a,ad,yer,ust=1335):
     if yer: I.track(d,(SW//2,ust+122),I.up(yer),f2,(255,255,255,int(215*a)),8,'m')
     return logo_ekle(fr.convert('RGB'),a,govde=270,y=ust+190)
 def avanos_video():
+    # Ahmet 2.1.2027: 'bu videoya 1–2 görsel daha ekle' → 19 (kemerli ılıklık) → 16 (göbek taşı) → 21 (vazolar); yumuşak geçiş.
+    # Düşük çözünürlük → zoom yok, tam görsel (tam_kare_frames, görsel yukarıda); ad + konum + logo bloğu tüm video boyunca sabit.
     tmp='/home/claude/st_avanos'; shutil.rmtree(tmp,ignore_errors=True); os.makedirs(tmp)
-    src=crop_render(P+'AVANOS HAMAM/19.jpg').convert('RGB')   # düşük çözünürlük → zoom yok, tam görsel (Ahmet 2.1.2027)
-    N=int(7.5*30); A=tam_kare_frames(src,N,{'dolly':0.04},y=240)   # görsel yukarıda, altta yazı+logo alanı
-    for i in range(N):
-        a=ease((i/30-0.6)/0.9); f=alt_blok(next(A),a,'Avanos Hamam','Kapadokya')   # Ahmet: ad + konum + altta büyük, ortalı logo
-        f.save(f'{tmp}/f{i:05d}.jpg',quality=93)
-    muzik_sf.parca(O+'avanos.wav',N/30+0.3,N/30-1.6,'lounge2',root=65,bpm=116,seed=4)   # gerçek enstrüman, lounge tarzı, farklı melodi
+    SAH=[('19.jpg',4.2,{'dolly':0.04}),('16.jpg',3.8,{'tx':0.02,'dolly':0.02}),('21.jpg',4.0,{'dolly':0.04})]
+    XF=int(0.7*30); n=0; tail=[]
+    for si,(f,dsn,mv) in enumerate(SAH):
+        src=crop_render(P+'AVANOS HAMAM/'+f).convert('RGB'); N=int(dsn*30)
+        A=tam_kare_frames(src,N,mv,y=240); prev=tail; tail=[]; last=si==len(SAH)-1
+        for i in range(N):
+            fr=next(A)
+            if i<len(prev): fr=Image.blend(prev[i],fr,ease((i+1)/(len(prev)+1)))
+            if not last and i>=N-XF: tail.append(fr); continue
+            t=n/30; a=ease((t-0.6)/0.9)
+            alt_blok(fr,a,'Avanos Hamam','Kapadokya').save(f'{tmp}/f{n:05d}.jpg',quality=93); n+=1
+    sure=n/30
+    muzik_sf.parca(O+'avanos.wav',sure+0.3,sure-1.6,'lounge2',root=65,bpm=116,seed=4)   # gerçek enstrüman, lounge tarzı, farklı melodi
     muzik.kaydet(R+'/muzik_kayit.json','story_avanos_kemer','sf_lounge2',65,'lounge2',4)
     subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate','30','-i',f'{tmp}/f%05d.jpg','-i',O+'avanos.wav','-c:v','libx264','-preset','veryfast','-pix_fmt','yuv420p','-crf','18','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',O+'1_pzt_avanos_kemer.mp4'],check=True)
+    print('story sn',round(sure,2))
 def duyuru(src,etiket,baslik,satir,out):
     im=Image.new('RGB',(SW,SH),CREAM_BG); d=ImageDraw.Draw(im)
     I.track(d,(SW//2,195),etiket,ImageFont.truetype(I.INTER_M,26),I.BRONZE,9,'m')
