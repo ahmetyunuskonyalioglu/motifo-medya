@@ -1,5 +1,5 @@
 # Hafta 4–8 Ocak story'leri: (1) Avanos Hamam kemerli ılıklık, yavaş derinlikli video (1080 px → cropframe + sr.py x4),
-# (2) Oyster Pırlanta ritmik reels duyurusu, (3) Aden Rezidans cephe karuseli duyurusu.
+# (2) Avanos Hamam ritmik reels duyurusu, (3) Aden Rezidans cephe karuseli duyurusu.
 # Duyurularda yeni kaynak kullanılmaz (kendi gönderilerinin 3:4 kapağı).
 import sys,os,shutil,subprocess
 R='/home/claude/motifo-medya'; sys.path.insert(0,R+'/araclar')
@@ -36,6 +36,6 @@ def duyuru(src,etiket,baslik,satir,out):
 if __name__=='__main__':
     if 'video' in sys.argv: avanos_video()
     Y=R+'/paylasimlar/'
-    duyuru(Image.open(Y+'2027-01-05_oyster_ritmik_reels/izgara_34.jpg'),'YENİ REELS','Profilde.','','2_car_oyster_reels_duyuru.jpg')
+    duyuru(Image.open(Y+'2027-01-05_avanos_ritmik_reels/izgara_34.jpg'),'YENİ REELS','Profilde.','','2_car_avanos_reels_duyuru.jpg')
     duyuru(Image.open(Y+'2027-01-07_aden_cephe_karusel/izgara_34/01.jpg'),'YENİ GÖNDERİ','Profilde.','','3_cum_aden_karusel_duyuru.jpg')
     print('ok')
