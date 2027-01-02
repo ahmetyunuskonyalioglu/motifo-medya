@@ -4,7 +4,7 @@ Not: Metricool'da planlı gönderi yok. Gerçek profilde son gönderiler Gabon k
 Ahmet'in düzeltmeleri (2.1.2027): fazla eskiz → iki kapak RENDER; kapakta proje adı ve görseli anlatan yazı yok; Oyster 2 gönderi önce paylaşıldı → reels Avanos Hamam'a alındı (Oyster → paylasimlar/taslak_oyster_ritmik_reels).
 | Gün | Saat | Tip | Dosya | Kapak |
 |---|---|---|---|---|
-| Pzt 04.01 | 11:00 | Story (video) | 2027-01-04_story_haftasi/1_pzt_avanos_kemer.mp4 | — |
+| Pzt 04.01 | 11:00 | Story (video, logo + 'Avanos Hamam') | 2027-01-04_story_haftasi/1_pzt_avanos_kemer.mp4 | — |
 | Sal 05.01 | 18:00 | Reels (ritmik, 9 kesme, tam görsel — düşük çözünürlük olduğu için zoom yok, yazısız) | 2027-01-05_avanos_ritmik_reels/avanos_ritmik_reels.mp4 + reels_kapak.jpg | RENDER, yazısız |
 | Çar 06.01 | 11:00 | Story | 2027-01-04_story_haftasi/2_car_avanos_reels_duyuru.jpg | — |
 | Per 07.01 | 10:00 | Tasarım karuseli (5) | 2027-01-07_aden_cephe_karusel/01–05.jpg (4:5) | RENDER, sadece '№ 36' |

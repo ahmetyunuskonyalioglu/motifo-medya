@@ -16,12 +16,19 @@ def kunye(fr,a,ust,alt):
     d.text((SW//2,SH-250),ust,font=ImageFont.truetype(I.SERIF_I,84),fill=(255,255,255,int(250*a)),anchor='ms')
     I.track(d,(SW//2,SH-200),I.up(alt),ImageFont.truetype(I.INTER_M,24),(255,255,255,int(200*a)),7,'m')
     return fr.convert('RGB')
+def logo_ekle(fr,a,w=250,y=110):
+    # Ahmet 2.1.2027: proje story'sinde logo + proje adı görünsün. Altın logo renklerine dokunulmaz (sadece giriş saydamlığı).
+    global _LOGO
+    if '_LOGO' not in globals():
+        lg=Image.open(R+'/marka/logo_altin.png').convert('RGBA'); lg=lg.crop(lg.getbbox()); lg.thumbnail((w,w),Image.LANCZOS); _LOGO=lg
+    fr=fr.convert('RGBA'); lg=_LOGO.copy(); lg.putalpha(lg.getchannel('A').point(lambda v:int(v*a)))
+    fr.alpha_composite(lg,((SW-lg.width)//2,y)); return fr.convert('RGB')
 def avanos_video():
     tmp='/home/claude/st_avanos'; shutil.rmtree(tmp,ignore_errors=True); os.makedirs(tmp)
     src=crop_render(P+'AVANOS HAMAM/19.jpg').convert('RGB')   # düşük çözünürlük → zoom yok, tam görsel (Ahmet 2.1.2027)
     N=int(7.5*30); A=tam_kare_frames(src,N,{'dolly':0.04})
     for i in range(N):
-        f=kunye(next(A),ease((i/30-0.6)/0.9),'','')
+        a=ease((i/30-0.6)/0.9); f=logo_ekle(kunye(next(A),a,'Avanos Hamam',''),a)
         f.save(f'{tmp}/f{i:05d}.jpg',quality=93)
     muzik_sf.parca(O+'avanos.wav',N/30+0.3,N/30-1.6,'lounge2',root=65,bpm=116,seed=4)   # gerçek enstrüman, lounge tarzı, farklı melodi
     muzik.kaydet(R+'/muzik_kayit.json','story_avanos_kemer','sf_lounge2',65,'lounge2',4)
