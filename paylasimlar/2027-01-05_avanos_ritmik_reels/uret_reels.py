@@ -1,6 +1,6 @@
 # Avanos Hamam — ritmik detay reels (havuz 2026-10-15_01): taş duvar, halı kaplı tezgâh, sivri kemerler, fenerler, ahşap kemerli kapılar;
 # vuruşa oturan kesmeler (0,5–2 vuruş), her kesmede kısa derinlikli hareket, videoda yazı yok (Ahmet 2.1.2027).
-# Kaynaklar 1080 px (şablonlu) → cropframe + sr.py x4. Hiç kullanılmamış kareler: 1, 2, 3, 4, 7, 12, 24
+# Kaynaklar 1080 px (şablonlu) → cropframe + sr.buyut (GERÇEK DETAY: Lanczos x4, uydurma yok; derinlik guc 0.35). Hiç kullanılmamış kareler: 1, 2, 3, 4, 7, 12, 24
 # (Kasım'daki paylaşılmamış Avanos reels'inin 8/16/19/20/21/22'si ve Aralık karuselinin kareleri kullanılmadı).
 # Tezgâhtaki 'Aladdin' yazısı ve yön tabelaları kadraj dışında. Kapak: RENDER, yazısız (yok) — proje adı ve tarif yok (Ahmet 2.1.2027).
 import sys,os,json,subprocess

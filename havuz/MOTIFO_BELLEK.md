@@ -16,6 +16,7 @@ GitHub deposu ahmetyunuskonyalioglu/motifo-medya → CLAUDE.md (asıl kaynak). �
 - En üstte 3'lü sabit panorama (şu an Florya gece); zamanla başka projeyle değişir.
 - Altında 4'lü döngü: render, render, koyu zeminde altın eskiz, krem zeminde eskiz → çizimler çapraz iner, "gelişigüzel ama planlı".
 - Render kapakları dönüşümlü: çerçeveli+sol alt künye / yazısız / alt orta / dergi / ince kenar. Hepsi aynı olmaz.
+- Büyütmede doku uydurma yok (gerçek detay: Lanczos); derinlik hareketi hafif (kenar yırtılması olmasın).
 - Reels genel mekân ağırlıklı; yakın zoom sadece ara ara (~her 3–4 kesmede 1).
 - Videolarda yorum/tarif yazısı yok (ör. 'taş, halı ve sıcak ışık'); sadece logo kapanışı.
 - Aynı proje ızgarada son 6 gönderide varsa tekrar kullanılmaz (story hariç).

@@ -15,9 +15,10 @@ def depth(img):
     d=cv2.GaussianBlur(d,(0,0),img.size[0]/300)   # yumuşat, yırtılma azalsın
     return d
 def ease(t): t=min(1,max(0,t)); return t*t*(3-2*t)
-def shot_frames(img,win,N,move,out=(1080,1920)):
+def shot_frames(img,win,N,move,out=(1080,1920),guc=0.35):
     """img: PIL kaynak; win: (cx,cy) kaynakta dikey pencere merkezi (0-1) + zoom;
-       move: dict(tx,ty,dolly,rot) — tümü kare boyunca 0->1 eased."""
+       move: dict(tx,ty,dolly,rot) — tümü kare boyunca 0->1 eased.
+       guc: derinlik etkisi (Ahmet 2.1.2027 'saçma bitişler' → varsayılan 0.35; eski davranış 1.0)."""
     W,H=out; ov=1.14
     cx,cy,z=win
     ih=img.height/z; iw=ih*W/H
@@ -28,6 +29,7 @@ def shot_frames(img,win,N,move,out=(1080,1920)):
     bx0=max(0,x0-pad_w); by0=max(0,y0-pad_h); bx1=min(img.width,x0+iw+pad_w); by1=min(img.height,y0+ih+pad_h)
     src=img.crop((int(bx0),int(by0),int(bx1),int(by1))).resize(big,Image.LANCZOS)
     D=depth(src)
+    if guc<1: D=0.5+(cv2.GaussianBlur(D,(0,0),big[0]/60)-0.5)*guc   # zayıf + yumuşak derinlik → kenar yırtılması azalır
     S=np.asarray(src.convert('RGB'))
     gy,gx=np.mgrid[0:big[1],0:big[0]].astype(np.float32)
     cxp,cyp=big[0]/2,big[1]/2

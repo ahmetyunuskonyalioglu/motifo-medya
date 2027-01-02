@@ -55,9 +55,21 @@ def x4(img,tile=96,pad=10):
             r=_net(a[y0:y1,x0:x1]); oy,ox=(y-y0)*4,(x-x0)*4; th,tw=min(tile,H-y)*4,min(tile,W_-x)*4
             out[y*4:y*4+th,x*4:x*4+tw]=r[oy:oy+th,ox:ox+tw]
     return Image.fromarray((np.clip(out,0,1)*255+0.5).astype(np.uint8))
-def buyut(path,cache_dir='/home/claude/sr_cache'):
-    """Kaynak görseli (şablon kırpılmış) x4 büyütüp önbellekler; yolu döner."""
+def buyut_esrgan(path,cache_dir='/home/claude/sr_cache'):
+    """ESKİ yöntem: Real-ESRGAN x4 — doku UYDURUR (Ahmet 2.1.2027 istemedi). Sadece özel istekte."""
     import sys,hashlib; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from cropframe import crop_render
     os.makedirs(cache_dir,exist_ok=True); k=hashlib.md5(path.encode()).hexdigest()[:12]; out=f'{cache_dir}/{k}.jpg'
     if not os.path.exists(out): x4(crop_render(path)).save(out,quality=95)
+    return out
+def gercek_x4(img):
+    from PIL import Image
+    """GERÇEK DETAY (Ahmet 2.1.2027 seçti): uydurma yok — Lanczos x4 + hafif keskinleştirme."""
+    from PIL import ImageFilter
+    big=img.convert('RGB').resize((img.width*4,img.height*4),Image.LANCZOS)
+    return big.filter(ImageFilter.UnsharpMask(radius=2.2,percent=60,threshold=2))
+def buyut(path,cache_dir='/home/claude/sr_cache'):
+    """Varsayılan: kaynak görseli (şablon kırpılmış) GERÇEK DETAY yöntemiyle x4 büyütüp önbellekler; yolu döner."""
+    import sys,hashlib; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from cropframe import crop_render
+    os.makedirs(cache_dir,exist_ok=True); k=hashlib.md5(path.encode()).hexdigest()[:12]; out=f'{cache_dir}/g_{k}.jpg'
+    if not os.path.exists(out): gercek_x4(crop_render(path)).save(out,quality=95)
     return out
